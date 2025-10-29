@@ -5,7 +5,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import Login from './pages/login';
 import Register from './pages/register';
 import Home from './pages/home';
-import MovieDetails from './pages/MovieDetails';
+import MovieDetails from './pages/movie_details';
 
 const Stack = createNativeStackNavigator();
 
