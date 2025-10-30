@@ -11,7 +11,7 @@ import MovieDetails from './pages/movie_details'; // attention à la casse du fi
 const Stack = createNativeStackNavigator();
 
 export default function App() {
-  const [movies, setMovies] = useState([]);
+  const [movies, setMovies] = useState ([]);
 
   const API_KEY = 'bccc4721b23a65f0269129c2f0394229';
   const API_URL = `https://api.themoviedb.org/3/movie/popular?api_key=${API_KEY}&language=fr-FR`;
