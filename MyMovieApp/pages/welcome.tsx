@@ -1,6 +1,7 @@
 // pages/Welcome.tsx
 import React from 'react';
-import { SafeAreaViewBase, View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet }from 'react-native';
+import { SafeAreaView} from 'react-native-safe-area-context';
 
 type Props = {
     navigation: any;
@@ -8,11 +9,11 @@ type Props = {
 
 const Welcome: React.FC<Props> = ({ navigation }) => {
     return (
-        <SafeAreaViewBase style={styles.safe}>
+        <SafeAreaView style={styles.safe}>
             <View style={styles.container}>
-                <Text style={styles.title}>Bienvenue sur MovieApp</Text>
+                <Text style={styles.title}>Bienvenue sur l'appli pour voir les meilleurs films</Text>
                 <Text style={styles.subtitle}>
-                Découvre les films populaires, consulte les résumés et trouve ton prochain coup de cœur
+                Découvre les films populaires, consulte les résumés et trouve ton prochain coup de cœur 
                 </Text>
 
             <TouchableOpacity
@@ -31,7 +32,7 @@ const Welcome: React.FC<Props> = ({ navigation }) => {
             <Text style={styles.ghostButtonText}>Voir les films (accès direct)</Text>
             </TouchableOpacity>
             </View>
-        </SafeAreaViewBase>
+        </SafeAreaView>
     );
 };
 
