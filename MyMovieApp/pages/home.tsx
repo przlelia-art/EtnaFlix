@@ -34,7 +34,7 @@ const Home: React.FC<Props> = ({ movies, navigation }) => {
         </TouchableOpacity>
     );
 
-  // Fonction pour revenir à l'écran Login en réinitialisant la pile
+    // Fonction pour revenir à l'écran Login en réinitialisant la pile
     const goToLogin = () => {
         navigation.reset({
             index: 0,
@@ -42,22 +42,35 @@ const Home: React.FC<Props> = ({ movies, navigation }) => {
         });
     };
 
+    // Fonction pour revenir à l'écran Welcome en réinitialisant la pile
+    const goToWelcome = () => {
+        navigation.reset({
+            index: 0,
+            routes: [{ name: 'Welcome' }],
+        });
+    };
+
     return (
         <View style={styles.container}>
-        {/* Header avec bouton Login */}
+            {/* Header avec bouton Login */}
             <View style={styles.header}>
                 <Text style={styles.headerTitle}>Films populaires</Text>
                 <TouchableOpacity onPress={goToLogin} style={styles.headerButton}>
-                <Text style={styles.headerButtonText}>Login</Text>
+                    <Text style={styles.headerButtonText}>Login</Text>
                 </TouchableOpacity>
             </View>
 
-        <FlatList
-            data={movies}
-            keyExtractor={(i) => String(i.id)}
-            renderItem={renderItem}
-            contentContainerStyle={{ padding: 12 }}
-        />
+            <FlatList
+                data={movies}
+                keyExtractor={(i) => String(i.id)}
+                renderItem={renderItem}
+                contentContainerStyle={{ padding: 12, paddingBottom: 100 }} // espace pour le bouton Accueil
+            />
+
+            {/* Bouton Accueil en bas */}
+            <TouchableOpacity style={styles.footerButton} onPress={goToWelcome}>
+                <Text style={styles.footerButtonText}>Accueil</Text>
+            </TouchableOpacity>
         </View>
     );
 };
@@ -84,7 +97,6 @@ const styles = StyleSheet.create({
         paddingHorizontal: 12,
         borderRadius: 14,
     },
-
     headerButtonText: { color: '#fff', fontWeight: '600' },
 
     card: {
@@ -96,9 +108,21 @@ const styles = StyleSheet.create({
         marginHorizontal: 12,
         alignItems: 'center',
     },
-
     image: { width: 80, height: 120, borderRadius: 8, marginRight: 12, backgroundColor: '#ddd' },
     noPoster: { justifyContent: 'center', alignItems: 'center' },
     noPosterText: { color: '#555', fontSize: 12 },
     title: { color: '#6A4FDB', fontSize: 16, fontWeight: '600', flexShrink: 1 },
+
+    // Bouton Accueil en bas
+    footerButton: {
+        position: 'absolute',
+        bottom: 20,
+        left: 20,
+        right: 20,
+        backgroundColor: '#6A4FDB',
+        paddingVertical: 14,
+        borderRadius: 12,
+        alignItems: 'center',
+    },
+    footerButtonText: { color: '#fff', fontWeight: '600', fontSize: 16 },
 });
