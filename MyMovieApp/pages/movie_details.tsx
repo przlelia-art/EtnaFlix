@@ -1,93 +1,102 @@
 import React from 'react';
-import { View, Text, Image, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, Image, TouchableOpacity, ScrollView, StyleSheet } from 'react-native';
 
-const MovieDetails = ({ route, navigation }: any) => {
-    const movie = route.params?.movie;
+type Movie = {
+    id: number;
+    title: string;
+    poster_path: string | null;
+    overview?: string;
+};
 
-    if (!movie) {
-        return (
-            <View style={styles.center}>
-                <Text style={{ color: '#fff' }}>Aucun film sélectionné.</Text>
-            </View>
-        );
-    }
+type Props = {
+    route: any;
+    navigation: any;
+};
+
+const MovieDetails: React.FC<Props> = ({ route, navigation }) => {
+    const { movie } = route.params as { movie: Movie };
 
     const goToLogin = () => {
-        navigation.reset({
-            index: 0,
-            routes: [{ name: 'Login' }],
-        });
+        navigation.reset({ index: 0, routes: [{ name: 'Login' }] });
+    };
+
+    const goToWelcome = () => {
+        navigation.reset({ index: 0, routes: [{ name: 'Welcome' }] });
     };
 
     return (
-        <ScrollView contentContainerStyle={styles.container}>
-        {/* Header avec bouton Retour + Login */}
+        <View style={styles.container}>
+            {/* Header avec bouton Login */}
             <View style={styles.header}>
-                <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-                    <Text style={styles.backText}>← Retour</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity onPress={goToLogin} style={styles.loginButton}>
-                    <Text style={styles.loginButtonText}>Login</Text>
+                <Text style={styles.headerTitle}>Détails du film</Text>
+                <TouchableOpacity onPress={goToLogin} style={styles.headerButton}>
+                    <Text style={styles.headerButtonText}>Login</Text>
                 </TouchableOpacity>
             </View>
 
-        {movie.poster_path && (
-            <Image
-                source={{ uri: `https://image.tmdb.org/t/p/w500${movie.poster_path}` }}
-                style={styles.poster}
-            />
-        )}
+            <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 120 }}>
+                {movie.poster_path ? (
+                    <Image
+                        source={{ uri: `https://image.tmdb.org/t/p/w342${movie.poster_path}` }}
+                        style={styles.image}
+                    />
+                ) : (
+                    <View style={[styles.image, styles.noPoster]}>
+                        <Text style={styles.noPosterText}>Pas d'affiche</Text>
+                    </View>
+                )}
+                <Text style={styles.title}>{movie.title}</Text>
+                <Text style={styles.overview}>{movie.overview || 'Pas de résumé disponible.'}</Text>
+            </ScrollView>
 
-            <Text style={styles.title}>{movie.title}</Text>
-            <Text style={styles.heading}>Résumé</Text>
-            <Text style={styles.overview}>
-                {movie.overview && movie.overview.length > 0 ? movie.overview : "Pas de résumé disponible."}
-            </Text>
-        </ScrollView>
+            {/* Bouton Accueil en bas */}
+            <TouchableOpacity style={styles.footerButton} onPress={goToWelcome}>
+                <Text style={styles.footerButtonText}>Accueil</Text>
+            </TouchableOpacity>
+        </View>
     );
 };
 
 export default MovieDetails;
 
 const styles = StyleSheet.create({
-    container: {
-        backgroundColor: '#9370DB',
-        paddingHorizontal: 20,
-        paddingBottom: 40,
-        alignItems: 'center',
-    },
+    container: { flex: 1, backgroundColor: '#9370DB' },
 
     header: {
         width: '100%',
+        paddingHorizontal: 16,
+        paddingTop: 50,
+        paddingBottom: 12,
         flexDirection: 'row',
-        justifyContent: 'space-between',
-        marginTop: 50,
-        marginBottom: 16,
         alignItems: 'center',
+        justifyContent: 'space-between',
     },
+    headerTitle: { color: '#fff', fontSize: 20, fontWeight: '700' },
 
-    backButton: {
-        backgroundColor: 'rgba(255,255,255,0.12)',
-        paddingVertical: 6,
-        paddingHorizontal: 12,
-        borderRadius: 18,
-    },
-
-    backText: { color: '#fff', fontSize: 16, fontWeight: '600' },
-
-    loginButton: {
+    headerButton: {
         backgroundColor: 'rgba(255,255,255,0.15)',
         paddingVertical: 6,
         paddingHorizontal: 12,
-        borderRadius: 18,
+        borderRadius: 14,
     },
+    headerButtonText: { color: '#fff', fontWeight: '600' },
 
-    loginButtonText: { color: '#fff', fontWeight: '600' },
+    image: { width: '100%', height: 400, borderRadius: 12, marginBottom: 16, backgroundColor: '#ddd' },
+    noPoster: { justifyContent: 'center', alignItems: 'center' },
+    noPosterText: { color: '#555', fontSize: 14 },
 
-    poster: { width: '100%', height: 400, borderRadius: 12, marginBottom: 20 },
-    title: { fontSize: 24, fontWeight: '700', color: '#fff', textAlign: 'center', marginBottom: 16 },
-    heading: { alignSelf: 'flex-start', color: '#F5E8FF', fontWeight: '700', fontSize: 18, marginBottom: 8 },
-    overview: { color: '#fff', fontSize: 16, lineHeight: 22 },
-    center: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#9370DB' },
+    title: { color: '#fff', fontSize: 24, fontWeight: '700', marginBottom: 12 },
+    overview: { color: '#F5E8FF', fontSize: 16, lineHeight: 22 },
+
+    footerButton: {
+        position: 'absolute',
+        bottom: 20,
+        left: 20,
+        right: 20,
+        backgroundColor: '#6A4FDB',
+        paddingVertical: 14,
+        borderRadius: 12,
+        alignItems: 'center',
+    },
+    footerButtonText: { color: '#fff', fontWeight: '600', fontSize: 16 },
 });
