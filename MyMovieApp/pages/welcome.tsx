@@ -16,7 +16,7 @@ const Welcome: React.FC<Props> = ({ navigation }) => {
             </View>
 
             <View style={styles.container}>
-                <Text style={styles.title}>Bienvenue sur MovieApp 🎬</Text>
+                <Text style={styles.title}>Bienvenue sur l'application ou vous pouvez choisir vos meilleurs films </Text>
                 <Text style={styles.subtitle}>
                 Découvre les films populaires et consulte leurs résumés !
                 </Text>
