@@ -24,11 +24,21 @@ const MovieDetails: React.FC<Props> = ({ route, navigation }) => {
         navigation.reset({ index: 0, routes: [{ name: 'Welcome' }] });
     };
 
+    const goBack = () => {
+        if (navigation.canGoBack()) navigation.goBack();
+        else navigation.navigate('Home'); // fallback si la pile est vide
+    };
+
     return (
         <View style={styles.container}>
-            {/* Header avec bouton Login */}
+            {/* Header avec bouton Retour et Login */}
             <View style={styles.header}>
+                <TouchableOpacity onPress={goBack} style={styles.backButton}>
+                    <Text style={{ color: '#fff', fontSize: 20 }}>←</Text>
+                </TouchableOpacity>
+
                 <Text style={styles.headerTitle}>Détails du film</Text>
+
                 <TouchableOpacity onPress={goToLogin} style={styles.headerButton}>
                     <Text style={styles.headerButtonText}>Login</Text>
                 </TouchableOpacity>
@@ -45,6 +55,7 @@ const MovieDetails: React.FC<Props> = ({ route, navigation }) => {
                         <Text style={styles.noPosterText}>Pas d'affiche</Text>
                     </View>
                 )}
+
                 <Text style={styles.title}>{movie.title}</Text>
                 <Text style={styles.overview}>{movie.overview || 'Pas de résumé disponible.'}</Text>
             </ScrollView>
@@ -71,8 +82,12 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'space-between',
     },
+    backButton: {
+        padding: 6,
+        backgroundColor: 'rgba(255,255,255,0.1)',
+        borderRadius: 20,
+    },
     headerTitle: { color: '#fff', fontSize: 20, fontWeight: '700' },
-
     headerButton: {
         backgroundColor: 'rgba(255,255,255,0.15)',
         paddingVertical: 6,
@@ -100,3 +115,4 @@ const styles = StyleSheet.create({
     },
     footerButtonText: { color: '#fff', fontWeight: '600', fontSize: 16 },
 });
+
