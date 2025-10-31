@@ -44,21 +44,24 @@ const MovieDetails: React.FC<Props> = ({ route, navigation }) => {
                 </TouchableOpacity>
             </View>
 
-            <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 120 }}>
-                {movie.poster_path ? (
+            <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 120 }}> {movie.poster_path ? (
+                <View style={styles.posterWrap}>
                     <Image
                         source={{ uri: `https://image.tmdb.org/t/p/w342${movie.poster_path}` }}
-                        style={styles.image}
-                    />
-                ) : (
-                    <View style={[styles.image, styles.noPoster]}>
-                        <Text style={styles.noPosterText}>Pas d'affiche</Text>
-                    </View>
-                )}
+                        style={styles.posterInner}
+                        resizeMode="cover" // ou "contain" si tu veux zéro découpe
+                        />
+                </View>
+            ) : (
+                <View style={[styles.posterWrap, styles.noPoster]}>
+                    <Text style={styles.noPosterText}>Pas d'affiche</Text>
+                </View>
+    )}
 
-                <Text style={styles.title}>{movie.title}</Text>
-                <Text style={styles.overview}>{movie.overview || 'Pas de résumé disponible.'}</Text>
-            </ScrollView>
+    <Text style={styles.title}>{movie.title}</Text>
+    <Text style={styles.overview}>{movie.overview || 'Pas de résumé disponible.'}</Text>
+</ScrollView>
+
 
             {/* Bouton Accueil en bas */}
             <TouchableOpacity style={styles.footerButton} onPress={goToWelcome}>
@@ -114,5 +117,21 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     footerButtonText: { color: '#fff', fontWeight: '600', fontSize: 16 },
+
+    posterWrap: {
+        width: '100%',
+        borderRadius: 12,
+        overflow: 'hidden',
+        marginBottom: 16,
+        backgroundColor: '#ddd',
+    },
+
+
+    posterInner: {
+        width: '100%',
+        height: undefined,
+        aspectRatio: 2 / 3, // ratio portrait 2:3
+},
+
 });
 
