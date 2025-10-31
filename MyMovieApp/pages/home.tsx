@@ -20,36 +20,45 @@ const Home: React.FC<Props> = ({ movies: initialMovies, navigation, API_KEY }) =
     const [loading, setLoading] = useState(false);
 
   // Débouncer la recherche
-    useEffect(() => {
-        const timer = setTimeout(() => {
+        useEffect(() => {
+    const timer = setTimeout(() => {
         if (!query) {
             setMovies(initialMovies);
             setLoading(false);
-        return;
+            return;
         }
 
         setLoading(true);
-            fetch(
-        `https://api.themoviedb.org/3/search/movie?api_key=${API_KEY}&language=fr-FR&query=${encodeURIComponent(
-            query
-        )}`
+
+        // Recherche locale d'abord
+        const localResults = initialMovies.filter(movie =>
+            movie.title.toLowerCase().includes(query.toLowerCase())
+        );
+
+        if (localResults.length > 0) {
+            setMovies(localResults);
+            setLoading(false);
+            return;
+        }
+
+        // Sinon recherche sur l'API TMDB
+        fetch(
+            `https://api.themoviedb.org/3/search/movie?api_key=${API_KEY}&language=fr-FR&query=${encodeURIComponent(query)}`
         )
-        
         .then(res => res.json())
         .then(data => {
             setMovies(data.results || []);
             setLoading(false);
         })
-
         .catch(err => {
             console.error(err);
             setMovies([]);
             setLoading(false);
         });
-    }, 500);
+    }, 500); // délai pour ne pas spammer l'API
 
     return () => clearTimeout(timer);
-    }, [query]);
+}, [query]);
 
     const renderItem = ({ item }: { item: Movie }) => (
         <TouchableOpacity
