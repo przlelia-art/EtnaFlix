@@ -13,7 +13,7 @@ const Welcome: React.FC<Props> = ({ navigation }) => {
     return (
         <SafeAreaView style={styles.safe}>
             <View style={styles.header}>
-                <Text style={styles.headerTitle}>Bienvenue 🎬</Text>
+                <Text style={styles.headerTitle}>Bienvenue !</Text>
             <TouchableOpacity style={styles.headerButton} onPress={goToLogin}>
                 <Text style={styles.headerButtonText}>Login</Text>
             </TouchableOpacity>
