@@ -31,8 +31,18 @@ const Login = ({ navigation }: any) => {
         navigation.reset({ index: 0, routes: [{ name: 'Home' }] });
     };
 
+    const goToHome = () => {
+        navigation.navigate('Welcome'); // Retour à l'accueil
+    };
+
+
     return (
         <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+            {/* Bouton Retour */}
+            <TouchableOpacity onPress={goToHome} style={styles.backButton}>
+                <Text style={styles.backButtonText}>← Accueil</Text>
+            </TouchableOpacity>
+
             <Text style={styles.title}>Connexion</Text>
             <TextInput
                 placeholder="Email"
@@ -64,6 +74,8 @@ export default Login;
 
 const styles = StyleSheet.create({
     container: { flex: 1, backgroundColor: '#9370DB', justifyContent: 'center', alignItems: 'center', paddingHorizontal: 20 },
+    backButton: { position: 'absolute', top: 50, left: 20 }, // bouton en haut à gauche
+    backButtonText: { color: '#fff', fontSize: 16 },
     title: { fontSize: 28, fontWeight: '700', color: '#fff', marginBottom: 30 },
     input: { width: '100%', backgroundColor: '#fff', padding: 12, borderRadius: 12, marginBottom: 16, fontSize: 16 },
     button: { width: '100%', backgroundColor: '#6A4FDB', padding: 14, borderRadius: 12, alignItems: 'center', marginTop: 10 },
