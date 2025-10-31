@@ -29,7 +29,12 @@ const Home: React.FC<Props> = ({ movies: initialMovies, navigation, API_KEY }) =
         }
 
         setLoading(true);
-        fetch(`https://api.themoviedb.org/3/search/movie?api_key=${API_KEY}&query=${query}`)
+            fetch(
+        `https://api.themoviedb.org/3/search/movie?api_key=${API_KEY}&language=fr-FR&query=${encodeURIComponent(
+            query
+        )}`
+        )
+        
         .then(res => res.json())
         .then(data => {
             setMovies(data.results || []);
