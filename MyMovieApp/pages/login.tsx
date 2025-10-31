@@ -1,27 +1,33 @@
-import React, { useState } from 'react';
+import React, { useState, useContext } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, KeyboardAvoidingView, Platform } from 'react-native';
+import { UserContext } from './user';
 
 const Login = ({ navigation }: any) => {
+    const { users } = useContext(UserContext);
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
 
     const handleLogin = () => {
-        setError(''); // reset de l'erreur
+        setError('');
 
         if (!email || !password) {
             setError("Veuillez remplir tous les champs.");
             return;
         }
 
-        // simple validation d'email
         const emailRegex = /\S+@\S+\.\S+/;
         if (!emailRegex.test(email)) {
             setError("Adresse email invalide.");
             return;
         }
 
-        // si tout est ok, on navigue vers Home
+        const user = users.find(u => u.email === email && u.password === password);
+        if (!user) {
+            setError("Compte inexistant ou mot de passe incorrect.");
+            return;
+        }
+
         navigation.reset({ index: 0, routes: [{ name: 'Home' }] });
     };
 
@@ -43,13 +49,10 @@ const Login = ({ navigation }: any) => {
                 onChangeText={setPassword}
                 secureTextEntry
             />
-
             {error ? <Text style={styles.errorText}>{error}</Text> : null}
-
             <TouchableOpacity style={styles.button} onPress={handleLogin}>
                 <Text style={styles.buttonText}>Se connecter</Text>
             </TouchableOpacity>
-
             <TouchableOpacity onPress={() => navigation.navigate('Register')}>
                 <Text style={styles.link}>Pas encore de compte ? Inscrivez-vous</Text>
             </TouchableOpacity>
@@ -68,4 +71,3 @@ const styles = StyleSheet.create({
     link: { marginTop: 15, color: '#F5E8FF', textDecorationLine: 'underline' },
     errorText: { color: '#ffcccc', marginBottom: 10, fontWeight: '600' },
 });
-
