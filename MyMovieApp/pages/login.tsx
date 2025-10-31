@@ -6,7 +6,7 @@ const Login = ({ navigation }: any) => {
     const [password, setPassword] = useState('');
 
     const goToHome = () => {
-        navigation.navigate('Home'); // Retour à l'accueil
+        navigation.navigate('Welcome'); // Retour à l'accueil
     };
 
     return (
