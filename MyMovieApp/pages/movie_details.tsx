@@ -58,9 +58,9 @@ const MovieDetails: React.FC<Props> = ({ route, navigation }) => {
                 </View>
     )}
 
-    <Text style={styles.title}>{movie.title}</Text>
-    <Text style={styles.overview}>{movie.overview || 'Pas de résumé disponible.'}</Text>
-</ScrollView>
+                    <Text style={styles.title}>{movie.title}</Text>
+    <               Text style={styles.overview}>{movie.overview || 'Pas de résumé disponible.'}</Text>
+            </ScrollView>
 
 
             {/* Bouton Accueil en bas */}
