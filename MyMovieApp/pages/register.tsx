@@ -33,7 +33,12 @@ const Register = ({ navigation }: any) => {
     };
 
     return (
-        <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <View style={styles.container}>
+            {/* --- Flèche retour --- */}
+            <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
+                <Text style={styles.backText}>← Retour</Text>
+            </TouchableOpacity>
+
             <Text style={styles.title}>Inscription</Text>
             <TextInput
                 placeholder="Email"
@@ -54,7 +59,7 @@ const Register = ({ navigation }: any) => {
             <TouchableOpacity style={styles.button} onPress={handleRegister}>
                 <Text style={styles.buttonText}>S'inscrire</Text>
             </TouchableOpacity>
-        </KeyboardAvoidingView>
+        </View>
     );
 };
 
@@ -67,4 +72,6 @@ const styles = StyleSheet.create({
     button: { width: '100%', backgroundColor: '#6A4FDB', padding: 14, borderRadius: 12, alignItems: 'center', marginTop: 10 },
     buttonText: { color: '#fff', fontSize: 16, fontWeight: '600' },
     errorText: { color: '#ffcccc', marginBottom: 10, fontWeight: '600' },
+    backButton: { position: 'absolute', top: 50, left: 20, backgroundColor: 'rgba(255,255,255,0.15)', paddingVertical: 6, paddingHorizontal: 10, borderRadius: 8, },
+    backText: { color: '#fff', fontSize: 16, fontWeight: '600', },
 });
