@@ -19,7 +19,7 @@ const Home: React.FC<Props> = ({ movies: initialMovies, navigation, API_KEY }) =
     const [query, setQuery] = useState('');
     const [loading, setLoading] = useState(false);
 
-  // Débouncer la recherche
+  // Retarder la recherche
         useEffect(() => {
     const timer = setTimeout(() => {
         if (!query) {

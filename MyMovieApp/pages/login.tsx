@@ -68,7 +68,7 @@ const Login = ({ navigation }: any) => {
 
             <TouchableOpacity onPress={() => navigation.navigate('Register')}>
                 <Text style={styles.link}>Pas encore de compte ? Inscrivez-vous</Text>
-        </TouchableOpacity>
+            </TouchableOpacity>
         </KeyboardAvoidingView>
     );
 };
